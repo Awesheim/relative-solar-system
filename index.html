@@ -1449,17 +1449,19 @@ const map = L.map("map", {
   zoomSnap: 0,              // smooth fractional zoom for trackpad pinch
 }).setView([sunLatLng.lat, sunLatLng.lng], 16);
 
-L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png", {
+// CARTO basemaps require an API key (free tier). The key is public in the
+// page source; restrict it to this site's domain in the CARTO dashboard.
+const CARTO_KEY = "cb1_5jou_1_2848ed9d4d1443b482167858";
+const CARTO = "https://basemaps.cartocdn.com/rastertiles/";
+L.tileLayer(CARTO + "dark_nolabels/{z}/{x}/{y}.png?key=" + CARTO_KEY, {
   attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
   maxZoom: 19,
-  subdomains: 'abcd',
 }).addTo(map);
 map.attributionControl.setPrefix(false);
 
 // Optional place/street-name overlay (CARTO labels-only tiles), toggleable.
-const labelsLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png", {
+const labelsLayer = L.tileLayer(CARTO + "dark_only_labels/{z}/{x}/{y}.png?key=" + CARTO_KEY, {
   maxZoom: 19,
-  subdomains: 'abcd',
 });
 function syncMapLabels() {
   if (tweaks.showMapLabels) { if (!map.hasLayer(labelsLayer)) labelsLayer.addTo(map); }
