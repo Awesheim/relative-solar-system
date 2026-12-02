@@ -51,7 +51,7 @@
   #map.pan-mode .leaflet-grab * { cursor: grab !important; }
   #map.pan-mode.dragging .leaflet-grab,
   #map.pan-mode.dragging .leaflet-grab * { cursor: grabbing !important; }
-  /* Dark Gray tiles — already low-contrast.  Strip remaining saturation, drop
+  /* Dark Matter tiles — already low-contrast.  Strip remaining saturation, drop
      brightness so buildings/water read as uniform dark fields. */
   .leaflet-tile-pane { filter: grayscale(1) brightness(1.25) contrast(1.05); }
   .leaflet-container { background: rgb(5, 6, 8); outline: none; }
@@ -1097,7 +1097,7 @@
   <div class="drawer-section" id="slotToggles"></div>
   <div class="drawer-credits">
     <span class="drawer-credits-line">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</span>
-    <span class="drawer-credits-line">Tiles © <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a></span>
+    <span class="drawer-credits-line">© <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a></span>
   </div>
 </aside>
 </div>
@@ -1117,7 +1117,7 @@
 <script>
 /* ──────────────────────────────────────────────────────────────────────
    Solar Scale v2
-   - Map kept (Esri Dark Gray Canvas), 48px frame margin
+   - Map kept (CARTO Dark Matter), 48px frame margin
    - Chrome rebuilt per v3 annotations
    - Persistent planet/star labels (tick + block)
    - Moon + Pluto always on
@@ -1449,20 +1449,17 @@ const map = L.map("map", {
   zoomSnap: 0,              // smooth fractional zoom for trackpad pinch
 }).setView([sunLatLng.lat, sunLatLng.lng], 16);
 
-// Esri World Dark Gray Canvas — free, no API key (CARTO basemaps now require one).
-// Native tiles stop at z16; Leaflet upscales them for z17–19.
-const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
-L.tileLayer(ESRI + "World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-  attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
+L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png", {
+  attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
   maxZoom: 19,
-  maxNativeZoom: 16,
+  subdomains: 'abcd',
 }).addTo(map);
 map.attributionControl.setPrefix(false);
 
-// Optional place/street-name overlay (Esri labels-only reference tiles), toggleable.
-const labelsLayer = L.tileLayer(ESRI + "World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+// Optional place/street-name overlay (CARTO labels-only tiles), toggleable.
+const labelsLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png", {
   maxZoom: 19,
-  maxNativeZoom: 16,
+  subdomains: 'abcd',
 });
 function syncMapLabels() {
   if (tweaks.showMapLabels) { if (!map.hasLayer(labelsLayer)) labelsLayer.addTo(map); }
