@@ -53,7 +53,9 @@
   #map.pan-mode.dragging .leaflet-grab * { cursor: grabbing !important; }
   /* Dark Matter tiles — already low-contrast.  Strip remaining saturation, drop
      brightness so buildings/water read as uniform dark fields. */
-  .leaflet-tile-pane { filter: grayscale(1) brightness(1.25) contrast(1.05); }
+  /* Filter disabled to view CARTO's new Dark Matter as-is. Previous value:
+     filter: grayscale(1) brightness(1.25) contrast(1.05); */
+  .leaflet-tile-pane { filter: none; }
   .leaflet-container { background: rgb(5, 6, 8); outline: none; }
   .leaflet-control-attribution {
     background: transparent !important;
